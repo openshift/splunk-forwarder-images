@@ -5,7 +5,7 @@ COPY go.mod go.sum runner.go ./
 RUN env CGO_ENABLED=1 GOOS=linux go build -o runner
 
 # Keep package installation tools in a separate stage from the exported image.
-FROM --platform=linux/amd64 registry.access.redhat.com/hi/core-runtime:latest@sha256:81280d7fd6afa7a3d2a6da2e90e545cf8e5d187c80a69b2a1c875fdcd731aaed AS runtime-base
+FROM --platform=linux/amd64 registry.access.redhat.com/hi/core-runtime:latest@sha256:6e28c6b2a47f5198d1c53f0f0b20b6fd17cfa086e93644d76aeeb68fb06473e0 AS runtime-base
 
 FROM --platform=linux/amd64 registry.access.redhat.com/hi/core-runtime:latest-builder@sha256:8668ae547b8a08e13df5783bc610a113cd70f6b8cf3c146a78209a8fc867cbae AS installer
 USER 0
